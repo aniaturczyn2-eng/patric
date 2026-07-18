@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Czy mnie kochasz? 💖</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#ffe8f5);
+    text-align:center;
+    overflow:hidden;
+}
+
+h1{
+    margin-top:80px;
+    color:#ff4f9a;
+    font-size:50px;
+}
+
+p{
+    font-size:24px;
+}
+
+button{
+    padding:15px 30px;
+    margin:20px;
+    font-size:22px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+#tak{
+    background:#ff69b4;
+    color:white;
+}
+
+#nie{
+    background:white;
+}
+
+.serce{
+    position:absolute;
+    font-size:30px;
+    animation:spadaj 6s linear infinite;
+}
+
+@keyframes spadaj{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>💖 Czy mnie kochasz? 💖</h1>
+
+<p>Uwaga! Jest tylko jedna poprawna odpowiedź. 😇</p>
+
+<button id="tak" onclick="kocham()">TAK 💕</button>
+<button id="nie" onmouseover="uciekaj()">NIE 😅</button>
+
+<script>
+function kocham(){
+    document.body.innerHTML="<h1>🥰 Wiedziałam! Kocham Cię! 💖🦄</h1>";
+}
+
+function uciekaj(){
+    const btn=document.getElementById("nie");
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*80+"%";
+    btn.style.top=Math.random()*80+"%";
+}
+
+for(let i=0;i<40;i++){
+    let s=document.createElement("div");
+    s.className="serce";
+    s.innerHTML="💖";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDelay=Math.random()*6+"s";
+    s.style.fontSize=(20+Math.random()*30)+"px";
+    document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
